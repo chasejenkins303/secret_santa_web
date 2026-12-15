@@ -1,38 +1,55 @@
-import GiftBox from "../components/GiftBox";
 import { useState } from "react";
+import GiftBox from "../components/GiftBox";
 import Modal from "../components/Modal";
 
-function Main(){
-    const [useModal, setUseModal] = useState(false)
-    const [name, setName] = useState('')
+const NAMES = [
+  "Chase",
+  "Zack",
+  "Meg",
+  "Patti",
+  "Scott",
+  "Danny",
+  "Becky",
+  "Maria",
+  "Tommy",
+  "Sherri",
+  "JG",
+  "Claire",
+  "Ryan",
+  "Trenda",
+];
 
-    const files = [
-        'Chase.txt',
-        'Zack.txt',
-        'Meg.txt',
-        'Patti.txt',
-        'Scott.txt',
-        'Danny.txt',
-        'Becky.txt',
-        'Maria.txt',
-        'Tommy.txt',
-        'Sherri.txt',
-        'JG.txt',
-      ];
-    return (
-        <>
-          <div className="hidden sequence_here"><p>0,1,1,2,3,5,8,__ (What number comes next, enter that somewhere on this website to complete the puzzle)</p></div>
-          <div className="flex flex-col items-center justify-center min-h-screen bg-green z-5">
-            {useModal ? <Modal setUseModal={setUseModal} text={name}/> : <></>}
-            <h1 className="text-2xl text-white font-bold mb-6 z-10 bg-red p-6 rounded-xl">Select your name</h1>
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-12">
-              {files.map((file) => (
-                <GiftBox text={file} key={file} setUseModal={setUseModal} setName={setName}/>            
-              ))}
-            </div>
-          </div>
-        </>
-      );
+function Main() {
+  const [useModal, setUseModal] = useState(false);
+  const [name, setName] = useState("");
+
+  return (
+    <main className="relative min-h-screen bg-green px-4 py-10 sm:py-14">
+      {useModal && <Modal setUseModal={setUseModal} text={name} />}
+
+      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
+        <header className="mb-8 text-center sm:mb-12">
+          <p className="text-sm font-semibold uppercase tracking-widest text-gold">
+            Secret Santa
+          </p>
+          <h1 className="mt-2 rounded-2xl bg-red px-6 py-4 text-2xl font-bold text-white shadow-xl sm:px-10 sm:text-3xl">
+            Select your name
+          </h1>
+        </header>
+
+        <div className="grid w-full grid-cols-2 justify-items-center gap-4 sm:grid-cols-3 sm:gap-8 lg:grid-cols-4">
+          {NAMES.map((n) => (
+            <GiftBox
+              key={n}
+              name={n}
+              setUseModal={setUseModal}
+              setName={setName}
+            />
+          ))}
+        </div>
+      </div>
+    </main>
+  );
 }
 
-export default Main
+export default Main;

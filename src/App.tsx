@@ -14,7 +14,7 @@ function App() {
     <Router>
       <Snow/>
       <Routes>
-        <Route  path="/" element={<Auth />} />
+        <Route  path="/" element={<Main />} />
         <Route path='/main' element={<Main />}/>
         <Route path='/secret' element={<Secret />}/>
         <Route path='/light' element={<Lights />}/>
