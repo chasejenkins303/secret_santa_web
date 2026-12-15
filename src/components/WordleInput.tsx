@@ -36,7 +36,7 @@ export default function WordleInput({ solution, onSolved }: WordleProps) {
     };
 
     return (
-        <div className="flex flex-col items-center gap-4 p-4">
+        <div className="flex flex-col items-center gap-4 p-5">
             {/* Wordle Boxes */}
             <div className="flex gap-2">
                 {[...Array(length)].map((_, i) => {
